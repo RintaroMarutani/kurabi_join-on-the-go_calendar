@@ -38,16 +38,11 @@ jobs:
           const SERVER_UTM_CONTENT = '';
           EOF
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .
 
       - id: deployment
-        uses: actions/deploy-pages@v4
-        with:
-          # Pages 側の反映が遅れると既定の10分で打ち切られる
-          # (2026-08-06 の "Timeout reached, aborting!" がこれ)。
-          # 待ち時間を伸ばして取りこぼしを減らす。
-          timeout: 1200000
+        uses: actions/deploy-pages@v5
